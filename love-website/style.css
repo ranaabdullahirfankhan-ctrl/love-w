@@ -1,0 +1,462 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow:hidden;
+background:#fff7fb;
+height:100vh;
+width:100%;
+}
+
+/* ---------------- LOADING ---------------- */
+
+#loadingScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#ffffff;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.heartLoader{
+font-size:70px;
+animation:pulse 1s infinite;
+}
+
+#loadingScreen p{
+margin-top:20px;
+font-size:20px;
+color:#ff4f88;
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.25);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+/* ---------------- LOCK SCREEN ---------------- */
+
+#lockScreen{
+
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(180deg,#fff,#ffe9f2);
+
+}
+
+.hidden{
+
+display:none;
+
+}
+
+.lockContainer{
+
+width:340px;
+max-width:90%;
+background:rgba(255,255,255,.65);
+backdrop-filter:blur(20px);
+border-radius:35px;
+padding:35px;
+text-align:center;
+box-shadow:0 20px 45px rgba(0,0,0,.12);
+
+}
+
+.lockContainer h1{
+
+font-size:65px;
+
+}
+
+.lockContainer h2{
+
+margin-top:10px;
+font-size:30px;
+font-weight:600;
+color:#ff3f7d;
+
+}
+
+.lockContainer p{
+
+margin-top:8px;
+color:#777;
+
+}
+
+/* ---------------- DOTS ---------------- */
+
+#dots{
+
+display:flex;
+justify-content:center;
+gap:15px;
+margin:35px 0;
+
+}
+
+.dot{
+
+width:16px;
+height:16px;
+border-radius:50%;
+border:2px solid #ff5d96;
+transition:.25s;
+
+}
+
+.dot.active{
+
+background:#ff5d96;
+
+}
+
+/* ---------------- KEYPAD ---------------- */
+
+.keypad{
+
+display:grid;
+grid-template-columns:repeat(4,80px);
+gap:15px;
+justify-content:center;
+}
+
+.keypad button{
+
+width:80px;
+height:80px;
+border:none;
+border-radius:50%;
+background:white;
+font-size:28px;
+cursor:pointer;
+transition:.25s;
+box-shadow:0 8px 18px rgba(0,0,0,.12);
+
+}
+
+.keypad button:hover{
+
+transform:scale(1.08);
+background:#ffd7e8;
+
+}
+
+.keypad button:active{
+
+transform:scale(.95);
+
+}
+
+.deleteBtn{
+
+background:#ff4f88 !important;
+color:white;
+
+}
+
+/* ---------------- FLOWER SCENE ---------------- */
+
+#flowerScene{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+overflow:hidden;
+background:linear-gradient(180deg,#fff,#ffeef5);
+
+}
+
+.flower{
+
+position:absolute;
+transition:2.5s ease;
+animation:floatFlower 5s ease-in-out infinite;
+
+}
+
+.flower img{
+
+width:180px;
+user-select:none;
+pointer-events:none;
+
+}
+
+/* Starting positions */
+
+.flower1{
+top:3%;
+left:5%;
+}
+
+.flower2{
+top:8%;
+right:8%;
+}
+
+.flower3{
+bottom:10%;
+left:8%;
+}
+
+.flower4{
+bottom:8%;
+right:5%;
+}
+
+.flower5{
+top:35%;
+left:0%;
+}
+
+.flower6{
+top:35%;
+right:0%;
+}
+
+.flower7{
+top:0%;
+left:42%;
+}
+
+.flower8{
+bottom:0%;
+left:42%;
+}
+
+/* Open animation */
+
+.open .flower1{
+
+transform:translate(-350px,-250px) rotate(-40deg);
+
+}
+
+.open .flower2{
+
+transform:translate(350px,-250px) rotate(40deg);
+
+}
+
+.open .flower3{
+
+transform:translate(-350px,250px) rotate(-30deg);
+
+}
+
+.open .flower4{
+
+transform:translate(350px,250px) rotate(30deg);
+
+}
+
+.open .flower5{
+
+transform:translate(-300px,0);
+
+}
+
+.open .flower6{
+
+transform:translate(300px,0);
+
+}
+
+.open .flower7{
+
+transform:translate(0,-250px);
+
+}
+
+.open .flower8{
+
+transform:translate(0,250px);
+
+}
+
+@keyframes floatFlower{
+
+0%{
+
+transform:translateY(0px);
+
+}
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+100%{
+
+transform:translateY(0px);
+
+}
+
+}
+
+/* ---------------- CENTER HEART ---------------- */
+
+.centerHeart{
+
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:80px;
+opacity:0;
+transition:1.5s;
+
+}
+
+.open .centerHeart{
+
+opacity:1;
+animation:pulse 1.4s infinite;
+
+}
+
+/* ---------------- MESSAGE PAGE ---------------- */
+
+#messagePage{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#fff,#ffe7f0);
+
+}
+
+.messageCard{
+
+background:white;
+padding:60px;
+border-radius:35px;
+box-shadow:0 25px 60px rgba(0,0,0,.15);
+text-align:center;
+animation:fadeIn 1.5s;
+
+}
+
+.messageCard h1{
+
+font-family:'Great Vibes',cursive;
+font-size:72px;
+color:#ff4f88;
+font-weight:400;
+
+}
+
+.messageCard p{
+
+margin-top:25px;
+font-size:70px;
+animation:pulse 1.5s infinite;
+
+}
+
+/* ---------------- ANIMATIONS ---------------- */
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+.shake{
+
+animation:shake .35s;
+
+}
+
+@keyframes shake{
+
+0%{transform:translateX(0);}
+20%{transform:translateX(-10px);}
+40%{transform:translateX(10px);}
+60%{transform:translateX(-10px);}
+80%{transform:translateX(10px);}
+100%{transform:translateX(0);}
+
+}
+
+/* ---------------- LAPTOP RESPONSIVE ---------------- */
+
+@media (max-width:900px){
+
+.messageCard h1{
+
+font-size:48px;
+
+}
+
+.flower img{
+
+width:120px;
+
+}
+
+.lockContainer{
+
+width:90%;
+
+}
+
+.keypad button{
+
+width:65px;
+height:65px;
+font-size:24px;
+
+}
+
+}
